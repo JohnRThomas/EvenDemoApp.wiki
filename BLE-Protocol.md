@@ -49,8 +49,6 @@ Commands that send one off information to the glasses for them to act on.
 ### Send Quick Note (0x1E)
 
 TODO  
-sent status 1e  L 0 , sent size: 16  sent: 1e 10 00 29 03 01 00 01 00 03 00 01 00 01 00 00  
-received L len: 10,--1e 10 00 29 03 01 00 01 00 00
 
 ### Send Bitmap (0x15)
 
@@ -107,11 +105,12 @@ Sets the Device BLE MTU value. This should match the setting requested from the 
 
 ### Send Dashboard Lock (0x50)
 
-??
+TODO
 
 ### Send Clear Screen (0x18)
 
-Clears the screen of bitmaps. Also clears text?
+Clears the screen of bitmaps.
+TODO
 
 ## Getters
 
@@ -267,16 +266,12 @@ The next 3 characters indicate the color of the frames.
 ### Get ESB Channel Information (0x35)
 
 The two lenses communicate using ESB. This lists the ESB channel they are talking on.  
-0x35
 
-0x35 0xc9 0x57 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+TODO
 
 ### Get ESB Channel Notification Count Information (0x36)
 
 TODO  
-0x36
-
-0x36 0xc9 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
 
 ### Get Time Since Boot (0x37)
 
@@ -294,19 +289,11 @@ Fetches the time since boot from the device in seconds.
 
 ### Get Apple Notification Center Service Settings (0x38)
 
-??
+TODO
 
 ### Get System Status (0x39)
 
-??  
-2025-06-10 18:49:51.248  4328-5106  ble\_L                   com.even.g1                          E  sent status 39  L 0 , sent size: 5  sent: 39 05 00 97 01   
-2025-06-10 18:49:51.254 29819-30489 nodomain.f....BtLEQueue nod...n.freeyourgadget.gadgetbridge  D  characteristic changed: 6e400003-b5a3-f393-e0a9-e50e24dcca9e value: 0x4f 0xc9 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00  
-2025-06-10 18:49:51.291 29819-30489 nodomain.f....BtLEQueue nod...n.freeyourgadget.gadgetbridge  D  characteristic changed: 6e400003-b5a3-f393-e0a9-e50e24dcca9e value: 0x39 0x05 0x00 0x97 0x01 0x00  
-2025-06-10 18:49:51.292  4328-30265 ble\_L                   com.even.g1                          E  received L len: 6,--39 05 00 97 01 00   
-2025-06-10 18:49:51.294 29819-30489 nodomain.f...ideManager nod...n.freeyourgadget.gadgetbridge  D  Unhandled payload on side 0: 0x39 0x05 0x00 0x97 0x01 0x00  
-2025-06-10 18:49:51.295  4328-4328  BleCmd                  com.even.g1                          I  methodHandler: send, cmd: 39  len: 5  
-2025-06-10 18:49:51.300  4328-5106  ble\_R                   com.even.g1                          E  sent status 39  R 0 , sent size: 5  sent: 39 05 00 97 01   
-2025-06-10 18:49:51.344  4328-30264 ble\_R                   com.even.g1                          E  received R len: 6,--39 05 00 97 01 00 
+TODO
 
 ### Get Wear Detection Settings (0x3A)
 
@@ -350,7 +337,7 @@ Fetches the current screen height and depth values. Send to the **left** arm.
 
 ### Get Language Settings (0x3D)
 
-??
+TODO
 
 ### Get Buried Point Data (0x3E)
 
@@ -366,9 +353,9 @@ Fetch buried point data, which is essentially user usage tracking: [https://www.
 | :---- | :---- | :---- |
 | `3E` | `C9` | `Example censored as it may contain private data.` |
 
-### Get ?? (0x3F 0x05/0x06)
+### UNKNOWN (0x3F 0x05/0x06)
 
-??
+TODO
 
 ### Get Audio Recording (0xF1)
 
@@ -412,39 +399,13 @@ This will activate or deactivate the silent mode of the glasses. Send to **both*
 
 ### Set Notification App Settings (0x04)
 
-Send over the config for notifications. This has JSON with some booleans and an allowlist for which apps to display notifications for. Send to **left** arm. [Response is generic](#generic-command-response).
+Send over the config for notifications. This has JSON with some booleans and an allow list for which apps to display notifications for. Send to **left** arm. [Response is generic](#generic-command-response).
 
 | Command | Chunk Count | Chunk | Payload (JSON) (Max size 180 bytes) |
 | :---- | :---- | :---- | :---- |
-| `04` | `01~FF` | `00~FF` | ```
-{"calendar_enable":true, "Call_enable":true, "Msg_enable":true, "Ios_mail_enable":true, "app":{   "List":[     {"id":"com.app",      "name":"App Name"}, ...],   “enable”:true }``` |
-
-sent status 04  L 0 , sent size: 123  sent: 04 01 00 7b 22 63 61 6c 65 6e 64 61 72 5f 65 6e 61 62 6c 65 22 3a 66 61 6c 73 65 2c 
-
-sent status 04  L 0 , sent size: 180  sent: 04 03 01 6c 6f 63 6b 22 2c 22 6e 61 6d 65 22 3a 22 43 6c 6f 63 6b 22 7d 2c 7b 22 69   
- received L len: 2,--04 cb   
- sent status 04  L 0 , sent size: 170  sent: 04 03 02 64 22 3a 22 63 6f 6d 2e 67 6f 6f 67 6c 65 2e 61 6e 64 72 6f 69 64 2e 67 6d   
-received L len: 2,--04 c9 
-
-Turn off notifications:  
- sent status 04  L 0 , sent size: 180  sent: 04 04 00 7b 22 63 61 6c 65 6e 64 61 72 5f 65 6e 61 62 6c 65 22 3a 66 61 6c 73 65 2c   
- received L len: 2,--04 cb   
-sent status 04  L 0 , sent size: 180  sent: 04 04 01 63 6c 6f 63 6b 22 2c 22 6e 61 6d 65 22 3a 22 43 6c 6f 63 6b 22 7d 2c 7b 22   
-received L len: 2,--04 cb   
-sent status 04  L 0 , sent size: 180  sent: 04 04 02 69 64 22 3a 22 63 6f 6d 2e 67 6f 6f 67 6c 65 2e 61 6e 64 72 6f 69 64 2e 67 received L len: 2,--04 cb   
-received L len: 2,--04 cb   
-sent status 04  L 0 , sent size: 58  sent: 04 04 03 61 64 67 65 74 2e 67 61 64 67 65 74 62 22 2c 22 6e 61 6d 65 22 3a 22 47 61   
-received L len: 2,--04 c9 
+| `04` | `01~FF` | `00~FF` | `{"calendar_enable":true, "Call_enable":true, "Msg_enable":true, "Ios_mail_enable":true, "app":{   "List":[     {"id":"com.app",      "name":"App Name"}, ...],   “enable”:true }` |
 
 ### Set Dashboard Settings (0x06)
-
-What are these?  
-sent status 06  L 0 , sent size: 7  sent: 06 07 00 9a 06 00 02   
-sent status 06  R 0 , sent size: 7  sent: 06 07 00 9a 06 00 02   
-sent status 06  L 0 , sent size: 22  sent: 06 16 00 9b 01 59 7e 48 68 a1 8c 2d 5b 97 01 00 00 ff ff 01 01 00   
-sent status 06  R 0 , sent size: 22  sent: 06 16 00 9b 01 59 7e 48 68 a1 8c 2d 5b 97 01 00 00 ff ff 01 01 00   
-sent status 06  L 0 , sent size: 12  sent: 06 0c 00 9c 03 01 00 01 00 00 02 01   
-sent status 06  R 0 , sent size: 12  sent: 06 0c 00 9c 03 01 00 01 00 00 02 01 
 
 Send settings to control the dashboard. The length includes full packet length, including the command, length, pad and sequence in addition to the payload. Subcommands are listed below with their payloads.
 
@@ -521,141 +482,29 @@ The response repeats back the sequence
 
 ###### *Send News*
 
-len: 115, data \= 06 73 00 52 05 01 00 01 00 00 02 02 01 01 01 08 ASCII
+TODO
 
 ###### *Send Stock*
 
-cmd: L06, len: 189, data \= 06 bd 00 6d 04 0b 00 01 00 00 01 02 01 01 01 08 47 4d 45 2e 58 
+TODO
 
 ###### *Send Map Data*
 
-\[hand out map\] | 7:54:14 372ms | requestStaticImage cost 862ms bytes:180604  
-\[BLE\] | 7:54:14 456ms | BleManager receive cmd: R22, len: 10, rssi: \-66, data \= 22 0a 00 00 01 00 01 00 04 00  
-\[dashboard\] | 7:54:14 456ms |  \_observeGlassInfo data \= 22 0a 00 00 01 00 01 00 04 00  
-\[dashboard\] | 7:54:14 456ms |  \_observeGlassInfo unread:0 lowPower:true combine:DashboardCombineMode.full widget:DashboardMainWidgetMode.handOutMap index:0  
-\[hand out map\] | 7:54:14 652ms | handleImageDataAsync cost 280ms  
-\[debug\] | 7:54:15 142ms | offsetWithPosition vertical:183 horizontal:400 size:800.0 366.0 x:0.5 y:0.5  
-\[BLE\] | 7:54:15 145ms | BleManager send    cmd: L06, len: 12, data \= 06 0c 00 57 07 01 00 01 00 00 04 00
+TODO
 
-\[proto\] | 7:54:15 265ms | configCityWalkLoading result:true cost 130ms  
-\[debug\] | 7:54:15 531ms | offsetWithPosition vertical:183 horizontal:400 size:800.0 366.0 x:0.5 y:0.5  
-\[BLE\] | 7:54:15 526ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 58 07 1c 00 01 00 00 04 02 01 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 70 00 00 00 00 00 04 00 00 00 00 00 00 00 0f 00 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 60 00 00 00 00 00 04 00 00 00 00 00 00 80 07 00 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 c0 00 00 00 00 00 04 00 00 00 00 00 00 c0 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 01 00 00 00 00 7c 00 00 00 00 00 00 e0 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 03 00 00 00 00 f0 00 00 00  
-\[BLE\] | 7:54:15 598ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 59 07 1c 00 02 00 00 00 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 00 80 01 00 00 00 00 00 78 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00 00 00 00 00 00 00 06 00 00 00 00 00 03 00 00 00 00 00 3c 00 00 00 00 80 00 00 00 00 00 00 00 00 c0 00 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 02 00 00 00 00 00 1c 00 00 00 00 f0 00 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 00 00 00 18 00 00 00 00 00 03 00 00 00 00 00 0e 00 00 00 00 3f 00 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00 00 00 00 30 00 00 00  
-\[BLE\] | 7:54:15 620ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 5a 07 1c 00 03 00 00 00 03 00 00 00 00 00 07 00 00 00 e0 07 00 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00 00 00 00 30 00 00 00 00 00 03 00 00 00 00 80 03 00 00 00 fc 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 00 00 00 00 03 00 00 00 00 c0 03 00 00 00 0f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c0 00 00 00 00 00 01 00 00 00 00 e0 01 00 00 c0 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 01 00 00 00 00 01 00 00 00 00 e0 00 00 00 e0 00 00 00 00 00 00 00 1c 00 00 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:15 661ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 5b 07 1c 00 04 00 00 80 03 00 00 00 80 01 00 00 00 00 70 00 00 00 38 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 80 01 00 00 00 00 38 00 00 00 1c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 00 00 80 00 00 00 00 00 38 00 00 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 00 00 00 80 00 00 00 00 00 1c 00 00 80 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 18 00 00 00 c0 00 00 00 00 00 1c 00 00 c0 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:15 661ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 5c 07 1c 00 05 00 00 00 00 00 00 00 00 38 00 00 00 c0 00 00 00 00 00 0e 00 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 00 00 00 c0 00 00 00 00 00 07 00 00 30 00 00 00 00 00 00 00 18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 00 00 60 00 00 00 00 00 07 00 00 18 00 00 00 00 f0 00 00 3e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c0 00 00 00 60 00 00 00 00 80 03 00 00 18 00 00 00 00 fe 1f 80 37 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 01 00 00 30 00 00 00 00 80 03 00 00 0c 00 00 00 c0 07 fc fd 21 00 00 00  
-\[BLE\] | 7:54:15 688ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 5d 07 1c 00 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 30 00 00 00 00 c0 01 00 00 06 00 00 00 f0 18 c0 bf 61 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 07 00 00 18 00 00 00 00 e0 00 00 00 07 00 00 00 18 30 00 80 31 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 00 0c 00 00 00 00 e0 00 00 00 03 00 00 00 0e c0 01 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 00 00 06 00 00 00 00 70 00 00 80 01 00 00 00 07 00 07 00 0f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 18 00 80 03 00 00 00 00 70 00 00 c0 00 00 00 00 01 00 38  
-\[BLE\] | 7:54:15 741ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 5e 07 1c 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 70 00 e0 01 00 00 00 00 38 00 00 c0 00 00 00 00 00 00 c0 0f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 00 00 e0 01 78 00 00 00 00 00 18 00 00 60 00 00 00 00 00 00 00 18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 00 00 80 ff 1f 00 00 00 00 00 1c 00 00 30 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 10 00 00 00 fc 03 00 00 00 00 00 0e 00 00 38 00 00 00 00 00 00 00 20 00 00 00 00 00 00 40 00 00 00 10 00 00 00 30 00 00 00 60 0f 00 00 00 00 00 0e 00 00 18 00 00  
-\[BLE\] | 7:54:15 751ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 5f 07 1c 00 08 00 00 00 00 00 00 20 00 00 00 00 00 00 80 00 00 00 20 00 00 00 60 00 00 00 60 03 00 00 00 00 00 07 00 00 0c 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 01 00 00 20 00 00 00 40 00 00 00 60 03 00 00 00 00 80 03 00 00 06 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 02 00 00 40 00 00 00 80 00 00 00 60 03 00 00 00 00 80 03 00 00 06 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 08 00 00 80 00 00 00 80 01 00 00 60 03 00 00 00 00 c0 01 00 00 03 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 30 00 00 00 00 00 00 40 02 00 00 60 03 00 00 00 00 c0 01  
-\[BLE\] | 7:54:15 956ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 60 07 1c 00 09 00 00 80 01 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 80 01 00 50 00 00 00 20 06 00 00 60 02 00 00 00 00 e0 00 00 80 01 00 00 00 00 00 00 00 c0 00 00 00 00 00 00 00 00 1c 00 08 00 00 00 10 0c 00 00 60 02 00 00 00 00 70 00 00 c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c0 ff 0f 00 00 00 08 08 00 00 60 02 00 00 00 00 70 00 00 c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 10 00 00 60 02 00 00 00 00 38 00 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 20 00 00 60 02 00  
-\[BLE\] | 7:54:15 966ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 61 07 1c 00 0a 00 00 00 00 38 00 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 40 00 00 60 02 00 00 00 00 1c 00 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c0 00 c0 01 00 60 02 00 00 00 00 0e 00 00 30 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 80 03 00 60 02 00 00 00 00 0e 00 00 18 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 00 00 0e 00 60 02 00 00 00 00 07 00 00 08 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 18 00 00  
-\[BLE\] | 7:54:15 966ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 62 07 1c 00 0b 00 1c 00 60 02 00 00 00 00 07 00 00 0c 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 00 00 70 00 60 02 00 00 00 80 03 00 00 04 00 00 00 80 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 00 00 c0 03 60 02 00 00 00 80 01 00 00 06 00 00 00 80 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 1f 60 02 00 00 00 c0 01 00 00 03 00 00 00 80 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 fc 63 02 00 00 00 c0 01 00 00 03 00 00 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 173ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 63 07 1c 00 0c 00 00 00 06 00 00 00 80 ff ff 07 00 00 e0 00 00 80 01 00 00 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 f0 ff ff 00 00 70 00 00 80 01 00 00 00 c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 18 00 00 00 00 00 00 e0 0f 00 70 00 00 80 01 00 00 00 c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 00 00 00 00 00 00 00 3c 00 38 00 00 80 01 00 00 00 c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 f0 00 38 00 00 80 01 00 00 00 40 00 01 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 173ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 64 07 1c 00 0d 00 00 00 00 00 00 00 00 c0 00 00 00 00 00 00 00 c0 03 1c 00 00 80 01 00 00 00 60 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00 00 00 00 00 1f 1c 00 00 80 00 00 00 00 60 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 7c 0e 00 00 80 00 00 00 00 60 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00 e0 0f 00 00 80 00 00 00 00 60 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00 80 07 00 00 80 00 00 00 00 30 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 354ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 65 07 1c 00 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 04 00 00 00 00 00 00 00 3f 00 00 80 00 00 00 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 10 3e 00 00 00 00 00 00 80 f3 00 00 ff ff ff 0f 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 41 00 00 00 00 00 00 80 c3 ff ff ff ff ff ff 0f 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c0 80 00 00 00 00 00 00 80 01 fe 1f 00 00 00 80 ff 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 00 3f 00 00 00 00 00 c0 01 00 00 00 00 00 00 80 ff 03  
-\[BLE\] | 7:54:16 414ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 66 07 1c 00 0f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 ff ff 3f 00 00 c0 01 00 00 00 00 00 00 00 80 ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 f0 03 00 e0 00 00 00 00 00 00 00 00 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 02 00 e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00 00 02 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0e 00 00 00 00 02 00 70 00 00 00 00 00  
-\[BLE\] | 7:54:16 445ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 67 07 1c 00 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 38 00 00 00 00 02 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c0 00 00 00 00 02 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 02 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 00 00 00 02 00 38 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 00 00 00 02 00 38  
-\[BLE\] | 7:54:16 472ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 68 07 1c 00 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c0 00 00 00 02 00 38 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 02 00 18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 00 00 02 00 18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 10 00 00 02 00 1c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60  
-\[BLE\] | 7:54:16 489ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 69 07 1c 00 12 00 00 00 02 00 1c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c0 00 00 02 00 1c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 01 00 02 00 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 02 00 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 00 02 00 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 517ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 6a 07 1c 00 13 00 00 00 00 00 00 08 00 02 00 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 10 00 02 00 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20 00 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 00 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 545ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 6b 07 1c 00 14 00 00 00 00 00 00 00 00 00 00 00 80 00 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 01 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 ff 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 fc 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 7e 00  
-\[BLE\] | 7:54:16 568ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 6c 07 1c 00 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 80 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 1c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 10 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 80 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 605ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 6d 07 1c 00 16 00 00 3f 00 00 00 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20 02 80 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 e1 1f 00 00 18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 02 00 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 e0 01 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 02 00 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 3e 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 02 00 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 e0 03 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 03 00 1b 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 624ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 6e 07 1c 00 17 00 00 00 00 00 00 00 01 00 00 1e 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 1b 00 00 00 00 00 00 00 00 00 00 00 00 fe 7f 00 00 30 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0e 00 1b 00 00 00 00 00 00 00 00 00 00 00 fc ff ff 7f 00 c0 00 08 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 f8 ff 1b 00 00 00 00 00 00 00 00 00 00 c0 1f 80 00 f8 0f 00 03 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 f8 01 80 00 00 7e 00 06 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00  
-\[BLE\] | 7:54:16 662ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 6f 07 1c 00 18 00 00 00 00 00 00 00 00 00 3e 00 80 01 00 e0 03 08 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 0f 00 40 02 00 00 0f 30 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 11 00 20 fe 00 00 3c 40 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 20 00 10 f0 ff 1f 70 c0 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 40 00 08 18 60 e0 c0 80 21 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 693ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 70 07 1c 00 19 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 80 00 04 0c 30 c0 81 01 31 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 00 01 02 06 18 20 03 07 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 00 03 03 0b 0c 10 06 06 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 00 00 00 00 00 00 00 00 06 86 11 06 18 0c 0c 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb ff 07 00 00 00 00 00 00 00 00 00 0c cc 32 03 04 18 0c 03 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 737ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 71 07 1c 00 1a 00 00 00 00 00 00 00 00 fb ff ff 00 00 00 00 00 00 00 00 00 18 78 cc 01 02 18 d8 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 c0 07 00 00 00 00 00 00 00 00 30 b0 cc 00 01 64 78 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 1e 00 00 00 00 00 00 00 00 60 0c 73 80 00 42 38 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 f0 00 00 1b 00 00 38 00 00 00 00 00 00 00 00 40 0c 23 40 00 81 3c 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7f 00 1b 00 00 70 00 00 00 00 00 00 00 00 80 98 14 20 80 00 a3 00 00 00 00 00 00  
-\[BLE\] | 7:54:16 761ms | BleManager send    cmd: L06, len: 189, data \= 06 bd 00 72 07 1c 00 1b 00 00 00 00 00 00 00 00 00 00 00 00 7f 1b 00 00 c0 00 00 00 00 00 00 00 00 00 a1 08 10 40 80 61 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 1b 00 00 80 01 00 00 00 00 00 00 00 00 d2 04 08 20 c0 62 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 03 00 00 00 00 00 00 00 00 a4 0d 06 10 60 d2 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 03 00 00 00 00 00 00 00 00 48 15 02 08 30 ce 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 06 00 00 00 00 00 00 00 00 50 a0 01 04 08 84 01  
-\[BLE\] | 7:54:16 786ms | BleManager send    cmd: L06, len: 185, data \= 06 b9 00 73 07 1c 00 1c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 0c 00 00 00 00 00 00 00 00 30 c1 00 02 0c 8c 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 0c 00 00 00 00 00 00 00 00 60 80 00 01 06 89 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 00 00 00 18 00 00 00 00 00 00 00 00 80 00 c1 00 41 0c 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3b 00 00 00 18 00 00 00 00 00 00 00 00 00 01 66 80 60 12 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3b 00 00 00 10 00 00 00 00 00 00  
-\[proto\] | 7:54:16 919ms | configCityWalkMapData result:true cost 1399ms
+####### *Send Map Arrow Data*
 
-###### *Send Arrow Data*
-
-\[hand out map\] | 7:54:16 919ms | \_sendMapData result:true  
-\[debug\] | 7:54:16 919ms | offsetWithPosition vertical:183 horizontal:400 size:800.0 366.0 x:0.5 y:0.5  
-\[hand out map\] | 7:54:16 919ms | \_calculateArrowPosition x:132 y:52  
-\[hand out map\] | 7:54:16 921ms | prepareArrowData image 32 32 3072 128  
-\[hand out map\] | 7:54:16 921ms | \_sendArrowData bytes:128 heading:55 x:132 y:52  
-\[BLE\] | 7:54:16 931ms | BleManager send    cmd: L06, len: 144, data \= 06 90 00 74 07 01 00 01 00 00 04 03 84 00 34 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20 00 00 00 f0 03 00 00 fc 3f 00 00 fe 7f 00 00 fc 3f 00 00 00 3f 00 00 00 3c 00 00 00 3e 00 00 00 3e 00 00 00 1e 00 00 00 3e 00 00 00 1e 00 00 00 0e 00 00 00 06 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[proto\] | 7:54:17 23ms | configCityWalkArrowData result:true cost 101ms
-
-\[debug\] | 7:54:48 40ms | offsetWithPosition vertical:183 horizontal:400 size:800.0 366.0 x:0.5 y:0.5  
-\[hand out map\] | 7:54:48 40ms | \_calculateArrowPosition x:132 y:52  
-\[hand out map\] | 7:54:48 41ms | prepareArrowData image 32 32 3072 128  
-\[hand out map\] | 7:54:48 41ms | \_sendArrowData bytes:128 heading:90 x:132 y:52  
-\[BLE\] | 7:54:48 46ms | BleManager send    cmd: L06, len: 144, data \= 06 90 00 7d 07 01 00 01 00 00 04 03 84 00 34 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 f8 01 00 00 f0 03 00 00 e0 07 00 00 c0 0f 00 00 80 1f 00 00 00 3f 00 00 00 7e 00 00 00 7e 00 00 00 3f 00 00 80 1f 00 00 c0 0f 00 00 e0 07 00 00 f0 03 00 00 f8 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[debug\] | 7:54:48 48ms | offsetWithPosition vertical:183 horizontal:400 size:800.0 366.0 x:0.5 y:0.5  
-\[proto\] | 7:54:48 162ms | configCityWalkArrowData result:true cost 121ms
-
-07  01 00  01 00  00 04 03 84 00 34 00
-
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000011111000 0000000100000000  
-0000000011110000 0000001100000000  
-0000000011100000 0000011100000000  
-0000000011000000 0000111100000000  
-0000000010000000 0001111100000000  
-0000000000000000 0011111100000000  
-0000000000000000 0111111000000000  
-0000000000000000 0111111000000000  
-0000000000000000 0011111100000000  
-0000000010000000 0001111100000000  
-0000000011000000 0000111100000000  
-0000000011100000 0000011100000000  
-0000000011110000 0000001100000000  
-0000000011111000 0000000100000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000  
-0000000000000000 0000000000000000
-
-| Pad | ?? | Layer? | X Offset | Y Offset |  |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| `00` | `04` | `00-04` | `84 00` | `34 00` |  |
-
-\[BLE\] | 7:55:05 118ms | BleManager send    cmd: R06, len: 144, data \= 06 90 00 86 07 01 00 01 00 00 04 03 84 00 34 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[BLE\] | 7:55:05 158ms | BleManager receive cmd: R06, len: 10, rssi: \-58, data \= 06 90 00 86 07 01 00 01 00 00  
-\[proto\] | 7:55:05 158ms | configCityWalkArrowData result:true cost 103ms
-
-06 90 00 86  
-07 01 00 01 00 00 04 03 84 00 34 00 00 00 00 00  
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-00 c0 00 00 00 e0 00 00 00 f0 00 00 00 78 00 00  
-00 f0 00 00 00 f0 00 00 00 78 00 00 00 f0 00 00  
-00 f0 00 01 00 f8 ff 01 00 f8 ff 00 00 f0 7f 00  
-00 f0 3f 00 00 00 00 00 00 00 00 00 00 00 00 00  
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-00 00 00 00 00 00 00 00 00 00 00 00
-
-Set the dashboard mode, currently has three modes: minimal, dual, full
-
-| Subcommand | Chunk Count | Chunk | Payload |
-| :---- | :---- | :---- | :---- |
-| `07` | `01 00 ~ FF FF` | `00 00` | `07  01 00  01 00  00 04 03   07  1c 00  01 00  00 04 02 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000011111000 0000000100000000 0000000011110000 0000001100000000 0000000011100000 0000011100000000 0000000011000000 0000111100000000 0000000010000000 0001111100000000 0000000000000000 0011111100000000 0000000000000000 0111111000000000 0000000000000000 0111111000000000 0000000000000000 0011111100000000 0000000010000000 0001111100000000 0000000011000000 0000111100000000 0000000011100000 0000011100000000 0000000011110000 0000001100000000 0000000011111000 0000000100000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000` |
+TODO
 
 ##### 
 
 ### Set Teleprompter Text (0x09)
 
-??
+TODO
 
 ### Set Navigation Info (0x0A)
 
-??
+TODO
 
 ### Set Head Up Angle Settings (0x0B)
 
@@ -689,22 +538,9 @@ Control the display’s height and depth. Must be called twice, first with the p
 
 #### Voice Activation on Head Lift Settings
 
-Enables or Disables streaming audio to the phone when the head is lifted. A packet size of 06 seems to indicate the packet contains this setting instead of the height and depth settings.
+Enables or Disables streaming audio to the phone when the head is lifted. A packet size of 06 indicates the packet contains this setting instead of the height and depth settings.
 
-Need to parse through the packets below:
-
-\[warning\] | 15:45:39 689ms | 2025-08-09 15:45:39.689279 voiceWakeupSwitchView onChanged: true  
-\[warning\] | 15:45:39 689ms | 2025-08-09 15:45:39.689384 updateVoiceWakeupSwitchStatus attempt 1/3 \---isOn--true--data---\[38, 6, 0, 1, 8, 0\]--  
-\[BLE\] | 15:45:39 689ms | request key: R26,   
-\[BLE\] | 15:45:39 695ms | BleManager send    cmd: R26, len: 6, data \= 26 06 00 01 08 00  
-\[BLE\] | 15:45:39 746ms | BleManager receive cmd: R26, len: 20, rssi: \-65, data \= 26 06 00 01 08 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-
-\[warning\] | 15:44:37 193ms | 2025-08-09 15:44:37.193585 voiceWakeupSwitchView onChanged: false  
-\[warning\] | 15:44:37 193ms | 2025-08-09 15:44:37.193762 updateVoiceWakeupSwitchStatus attempt 1/3 \---isOn--false--data---\[38, 6, 0, 0, 8, 1\]--  
-\[BLE\] | 15:44:37 193ms | request key: R26,   
-\[BLE\] | 15:44:37 200ms | BleManager send    cmd: R26, len: 6, data \= 26 06 00 00 08 01  
-\[BLE\] | 15:44:37 227ms | BleManager receive cmd: R26, len: 20, rssi: \-62, data \= 26 06 00 00 08 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-\[warning\] | 15:44:37 227ms | 2025-08-09 15:44:37.227884 updateVoiceWakeupSwitchStatus attempt 1/3 \----ret---\[38, 6, 0, 0, 8, 201, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0\]--
+TODO
 
 ### Set Wear Detection Settings (0x27)
 
@@ -722,11 +558,9 @@ Enables or disables the notification auto displaying on the glasses and the amou
 | :---- | :---- | :---- |
 | `4F` | `00~01` | `00~FF` |
 
-## Unknown
-
 ### Set Calendar Event(0x58)
 
-??
+TODO
 
 # System Commands
 
@@ -758,9 +592,9 @@ Send and the device should respond with fw build information
 
 This response kind of sucks because it has no header and is just raw ASCII data. Currently it always starts with “net”.
 
-| Hex Payload (203 bytes) | ASCII Payload |
-| :---- | :---- |
-| `020320cf00cb0004001b12006e6574206275696c642074696d653a20323032342d31322d32382032303a32313a35372c20617070206275696c642074696d6520323032342d31322d32382032303a32303a34352c2076657220312e342e352c204a424420446576696365494420343031300a0d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000` | `net build time: 2024-12-28 20:21:57, app build time 2024-12-28 20:20:45, ver 1.4.5, JBD DeviceID 4010` |
+| ASCII Payload |
+| :---- |
+| `net build time: 2024-12-28 20:21:57, app build time 2024-12-28 20:20:45, ver 1.4.5, JBD DeviceID 4010` |
 
 # Messages
 
@@ -768,14 +602,9 @@ These are messages the glasses will send to the app unprompted when an event hap
 
 ## General Status (0x22)
 
-Need to parse out the exact meaning of the fields in these packets, but these are sent periodically from the glasses and contain information about the state of the glasses.
+Sent periodically from the glasses and contain information about the state of the glasses including Low battery, what the current screen is and a few other things.
 
-\[BLE\] | 7:54:12 852ms | BleManager receive cmd: R22, len: 10, rssi: \-63, data \= 22 0a 00 00 01 00 01 00 04 00  
-\[dashboard\] | 7:54:12 852ms |  \_observeGlassInfo data \= 22 0a 00 00 01 00 01 00 04 00  
-\[dashboard\] | 7:54:12 852ms |  \_observeGlassInfo unread:0 lowPower:true combine:DashboardCombineMode.full widget:DashboardMainWidgetMode.handOutMap index:0  
-\[BLE\] | 14:27:24 992ms | BleManager receive cmd: R22, len: 10, rssi: \-63, data \= 22 0a 00 00 01 00 01 00 02 01  
-\[dashboard\] | 14:27:24 992ms |  \_observeGlassInfo data \= 22 0a 00 00 01 00 01 00 02 01  
-\[dashboard\] | 14:27:24 992ms |  \_observeGlassInfo unread:0 lowPower:true combine:DashboardCombineMode.full widget:DashboardMainWidgetMode.news index:1
+TODO 
 
 ## Device Events (0xF5)
 
@@ -808,160 +637,3 @@ Need to parse out the exact meaning of the fields in these packets, but these ar
 | `F5` | `1e` |  | `Open Dashboard (double tap)` |
 | `F5` | `1f` |  | `Close Dashboard (double tap)` |
 | `F5` | `20` |  | `Double tap either side when set to translate or transcribe` |
-
-# To be formatted nicely
-
-**Button Configs**  
-\-- set head up to none  
-2025-05-11 20:07:45.128 19015-19028 ble\_L               	com.even.g1                      	E  sent status 08  L 0 , sent size: 6  sent: 08 06 00 00 03 02  
-2025-05-11 20:07:45.134 19015-19028 ble\_R               	com.even.g1                      	E  sent status 08  R 0 , sent size: 6  sent: 08 06 00 00 03 02  
-\-- set head up to dashboard  
-2025-05-11 20:07:49.554 19015-21327 ble\_L               	com.even.g1                      	E  sent status 08  L 0 , sent size: 6  sent: 08 06 00 00 03 00  
-2025-05-11 20:07:49.560 19015-21327 ble\_R               	com.even.g1                      	E  sent status 08  R 0 , sent size: 6  sent: 08 06 00 00 03 00
-
-\--double tap none  
-2025-05-11 20:11:02.681 19015-20995 ble\_L               	com.even.g1                      	E  sent status 26  L 0 , sent size: 6  sent: 26 06 00 0a 05 00  
-2025-05-11 20:11:02.687 19015-20995 ble\_R               	com.even.g1                      	E  sent status 26  R 0 , sent size: 6  sent: 26 06 00 0a 05 00
-
-\--double tap transcribe  
-2025-05-11 20:11:36.444 19015-21327 ble\_L               	com.even.g1                      	E  sent status 26  L 0 , sent size: 6  sent: 26 06 00 0b 05 05  
-2025-05-11 20:11:36.467 19015-19362 ble\_R               	com.even.g1                      	E  sent status 26  R 0 , sent size: 6  sent: 26 06 00 0b 05 05
-
-\-- double tap teleprompt  
-2025-05-11 20:12:06.822 19015-19362 ble\_L               	com.even.g1                      	E  sent status 26  L 0 , sent size: 6  sent: 26 06 00 0c 05 03  
-2025-05-11 20:12:06.829 19015-19362 ble\_R               	com.even.g1                      	E  sent status 26  R 0 , sent size: 6  sent: 26 06 00 0c 05 03
-
-\-- double tap translate  
-2025-05-11 20:12:42.302 19015-21704 ble\_L               	com.even.g1                      	E  sent status 26  L 0 , sent size: 6  sent: 26 06 00 0d 05 02  
-2025-05-11 20:12:42.309 19015-21704 ble\_R               	com.even.g1                      	E  sent status 26  R 0 , sent size: 6  sent: 26 06 00 0d 05 02
-
-\-- double tap dashboard  
-2025-05-11 20:13:13.033 19015-21704 ble\_L               	com.even.g1                      	E  sent status 26  L 0 , sent size: 6  sent: 26 06 00 11 05 04  
-2025-05-11 20:13:13.039 19015-21704 ble\_R               	com.even.g1                      	E  sent status 26  R 0 , sent size: 6  sent: 26 06 00 11 05 04
-
-???  
-2025-05-13 20:18:49.390 23498-30268 ble\_L               	com.even.g1                      	E  sent status 39  L 0 , sent size: 5  sent: 39 05 00 1c 01  
-2025-05-13 20:18:49.436 23498-30097 ble\_L               	com.even.g1                      	E  received L len: 6,--39 05 00 1c 01 00  
-2025-05-13 20:18:49.436 23498-30438 ble\_L               	com.even.g1                      	E  received L len: 6,--39 05 00 1c 01 00  
-2025-05-13 20:18:49.436 23498-30612 ble\_L               	com.even.g1                      	E  received L len: 6,--39 05 00 1c 01 00  
-2025-05-13 20:18:49.436 23498-30097 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@18d9d41  
-2025-05-13 20:18:49.436 23498-30612 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@cacb027  
-2025-05-13 20:18:49.436 23498-30438 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@7bf2e6  
-2025-05-13 20:18:49.444 23498-30022 ble\_R               	com.even.g1                      	E  sent status 39  R 0 , sent size: 5  sent: 39 05 00 1c 01  
-2025-05-13 20:18:49.488 23498-30613 ble\_R               	com.even.g1                      	E  received R len: 6,--39 05 00 1c 01 00  
-2025-05-13 20:18:49.489 23498-30613 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@85d12d4  
-2025-05-13 20:18:49.489 23498-30439 ble\_R               	com.even.g1                      	E  received R len: 6,--39 05 00 1c 01 00  
-2025-05-13 20:18:49.489 23498-30439 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@f55cc7d  
-2025-05-13 20:18:49.490 23498-30095 ble\_R               	com.even.g1                      	E  received R len: 6,--39 05 00 1c 01 00  
-2025-05-13 20:18:49.490 23498-30095 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@1845772  
-2025-05-13 20:18:49.496 23498-30022 ble\_R               	com.even.g1                      	E  sent status 50  R 0 , sent size: 6  sent: 50 06 00 00 01 01  
-2025-05-13 20:18:49.518 23498-30613 ble\_R               	com.even.g1                      	E  received R len: 6,--50 06 00 00 01 01  
-2025-05-13 20:18:49.519 23498-30095 ble\_R               	com.even.g1                      	E  received R len: 6,--50 06 00 00 01 01  
-2025-05-13 20:18:49.519 23498-30095 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@9e28840  
-2025-05-13 20:18:49.519 23498-30613 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@c2a27c3  
-2025-05-13 20:18:49.519 23498-30439 ble\_R               	com.even.g1                      	E  received R len: 6,--50 06 00 00 01 01  
-2025-05-13 20:18:49.520 23498-30439 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@c77b379
-
-Turn the display on?  
-sent status 39  L 0 , sent size: 5  sent: 39 05 00 69 01  
-sent status 39  R 0 , sent size: 5  sent: 39 05 00 69 01  
-sent status 50  R 0 , sent size: 6  sent: 50 06 00 00 01 01  
-sent status 26  L 0 , sent size: 8  sent: 26 08 00 08 02 01 07 04  
-sent status 26  R 0 , sent size: 8  sent: 26 08 00 08 02 01 07 04
-
-Reset 0degree position  
-2025-05-18 18:45:07.339 10946-10996 ble\_L               	com.even.g1                      	E  sent status 10  L 0 , sent size: 5  sent: 10 05 00 04 01  
-2025-05-18 18:45:07.343 10946-10996 ble\_R               	com.even.g1                      	E  sent status 10  R 0 , sent size: 5  sent: 10 05 00 04 01  
-2025-05-18 18:45:07.375 10946-12531 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 04 01 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-
-Calibration  
-2025-05-18 18:47:39.362 10946-10993 ble\_L               	com.even.g1                      	E  sent status 39  L 0 , sent size: 5  sent: 39 05 00 5f 01  
-2025-05-18 18:47:39.447 10946-12531 ble\_L               	com.even.g1                      	E  received L len: 6,--39 05 00 5f 01 00  
-2025-05-18 18:47:39.447 10946-12531 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@70545f6  
-2025-05-18 18:47:39.448 12038-12732 nodomain.f....BtLEQueue nod...n.freeyourgadget.gadgetbridge  D  characteristic changed: 6e400003-b5a3-f393-e0a9-e50e24dcca9e value: 0x39 0x05 0x00 0x5f 0x01 0x00  
-2025-05-18 18:47:39.449 12038-12732 nodomain.f...ideManager nod...n.freeyourgadget.gadgetbridge  D  Unhandled payload on side 0: 0x39 0x05 0x00 0x5f 0x01 0x00  
-2025-05-18 18:47:39.456 10946-10993 ble\_R               	com.even.g1                      	E  sent status 39  R 0 , sent size: 5  sent: 39 05 00 5f 01  
-2025-05-18 18:47:39.501 10946-12530 ble\_R               	com.even.g1                      	E  received R len: 6,--39 05 00 5f 01 00  
-2025-05-18 18:47:39.501 10946-12530 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@ad3edf7  
-2025-05-18 18:47:39.503 12038-12732 nodomain.f....BtLEQueue nod...n.freeyourgadget.gadgetbridge  D  characteristic changed: 6e400003-b5a3-f393-e0a9-e50e24dcca9e value: 0x39 0x05 0x00 0x5f 0x01 0x00  
-2025-05-18 18:47:39.506 12038-12732 nodomain.f...ideManager nod...n.freeyourgadget.gadgetbridge  D  Unhandled payload on side 1: 0x39 0x05 0x00 0x5f 0x01 0x00  
-2025-05-18 18:47:39.512 10946-10993 ble\_R               	com.even.g1                      	E  sent status 50  R 0 , sent size: 6  sent: 50 06 00 00 01 01  
-2025-05-18 18:47:39.801 10946-12530 ble\_R               	com.even.g1                      	E  received R len: 6,--50 06 00 00 01 01  
-2025-05-18 18:47:39.801 10946-12530 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@2c7c464  
-2025-05-18 18:47:39.803 12038-12732 nodomain.f....BtLEQueue nod...n.freeyourgadget.gadgetbridge  D  characteristic changed: 6e400003-b5a3-f393-e0a9-e50e24dcca9e value: 0x50 0x06 0x00 0x00 0x01 0x01  
-2025-05-18 18:47:39.807 12038-12732 nodomain.f...ideManager nod...n.freeyourgadget.gadgetbridge  D  Unhandled payload on side 1: 0x50 0x06 0x00 0x00 0x01 0x01  
-2025-05-18 18:47:39.814 10946-10993 ble\_L               	com.even.g1                      	E  sent status 10  L 0 , sent size: 7  sent: 10 07 00 0c 02 01 00  
-2025-05-18 18:47:39.822 10946-10993 ble\_R               	com.even.g1                      	E  sent status 10  R 0 , sent size: 7  sent: 10 07 00 0c 02 01 00  
-2025-05-18 18:47:39.850 10946-12531 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 0c 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:47:39.850 10946-12531 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@63d46cd  
-2025-05-18 18:47:39.856 12038-12732 nodomain.f....BtLEQueue nod...n.freeyourgadget.gadgetbridge  D  characteristic changed: 6e400003-b5a3-f393-e0a9-e50e24dcca9e value: 0x10 0x06 0x00 0x0c 0x02 0xc9 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00  
-2025-05-18 18:47:39.862 12038-12732 nodomain.f...ideManager nod...n.freeyourgadget.gadgetbridge  D  Unhandled payload on side 0: 0x10 0x06 0x00 0x0c 0x02 0xc9 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00  
-2025-05-18 18:47:39.889 10946-12530 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 0c 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-
-Ack on glasses  
-2025-05-18 18:48:41.449 10946-12530 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 0d 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-
-Done in app  
- E  sent status 10  L 0 , sent size: 7  sent: 10 07 00 05 02 00 00  
-2025-05-18 18:53:19.222 13285-13467 ble\_R               	com.even.g1                      	E  sent status 10  R 0 , sent size: 7  sent: 10 07 00 05 02 00 00  
-2025-05-18 18:53:19.269 13285-13632 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 05 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.269 13285-13632 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@f8f1fff  
-2025-05-18 18:53:19.270 13285-13552 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 05 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.270 13285-13732 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 05 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.270 13285-13732 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@c2d9c15  
-2025-05-18 18:53:19.270 13285-13552 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@9ea81cc  
-2025-05-18 18:53:19.276 13285-13586 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 05 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.276 13285-13733 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 05 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.276 13285-13586 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@2380b2a  
-2025-05-18 18:53:19.276 13285-13733 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@1bfbd1b  
-2025-05-18 18:53:19.276 13285-13631 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 05 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.276 13285-13631 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@823eeb8  
-2025-05-18 18:53:19.338 13285-13737 ble\_L               	com.even.g1                      	E  Failed to write characteristic 201  
-2025-05-18 18:53:19.343 13285-13293 ble\_L               	com.even.g1                      	E  sent status 10  L 0 , sent size: 7  sent: 10 07 00 03 02 01 01  
-2025-05-18 18:53:19.349 13285-13293 ble\_R               	com.even.g1                      	E  sent status 10  R 0 , sent size: 7  sent: 10 07 00 03 02 01 01  
-2025-05-18 18:53:19.352 13285-13293 ble\_L               	com.even.g1                      	E  sent status 10  L 0 , sent size: 7  sent: 10 07 00 03 02 01 01  
-2025-05-18 18:53:19.525 13285-13738 ble\_L               	com.even.g1                      	E  Failed to write characteristic 201  
-2025-05-18 18:53:19.530 13285-13450 ble\_L               	com.even.g1                      	E  sent status 10  L 0 , sent size: 7  sent: 10 07 00 03 02 01 01  
-2025-05-18 18:53:19.535 13285-13450 ble\_R               	com.even.g1                      	E  sent status 10  R 0 , sent size: 7  sent: 10 07 00 03 02 01 01  
-2025-05-18 18:53:19.538 13285-13450 ble\_L               	com.even.g1                      	E  sent status 10  L 0 , sent size: 7  sent: 10 07 00 03 02 01 01  
-2025-05-18 18:53:19.806 13285-13586 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 02 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.806 13285-13733 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 02 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.806 13285-13586 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@b930ff7  
-2025-05-18 18:53:19.806 13285-13631 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 02 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.806 13285-13733 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@c853e64  
-2025-05-18 18:53:19.806 13285-13631 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@31638cd  
-2025-05-18 18:53:19.817 13285-13586 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.817 13285-13631 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.817 13285-13586 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@152d582  
-2025-05-18 18:53:19.817 13285-13631 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@1deb493  
-2025-05-18 18:53:19.818 13285-13733 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.818 13285-13733 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@389dcd0  
-2025-05-18 18:53:19.833 13285-13586 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 06 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.833 13285-13586 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@bda94c9  
-2025-05-18 18:53:19.833 13285-13631 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 06 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.833 13285-13631 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@1dcc7ce  
-2025-05-18 18:53:19.833 13285-13733 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 06 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.833 13285-13733 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@73606ef  
-2025-05-18 18:53:19.840 13285-13632 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.841 13285-13732 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.841 13285-13632 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@3f7f5fc  
-2025-05-18 18:53:19.841 13285-13552 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.841 13285-13552 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@192da  
-2025-05-18 18:53:19.841 13285-13732 ble\_R               	com.even.g1                      	W  callback type: Receive, data: \[B@a6eb485  
-2025-05-18 18:53:19.847 13285-13586 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.847 13285-13586 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@a06230b  
-2025-05-18 18:53:19.847 13285-13733 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.847 13285-13733 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@8cc75e8  
-2025-05-18 18:53:19.847 13285-13631 ble\_L               	com.even.g1                      	E  received L len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.847 13285-13631 ble\_L               	com.even.g1                      	W  callback type: Receive, data: \[B@46b1401  
-2025-05-18 18:53:19.855 13285-13552 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.855 13285-13732 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
-2025-05-18 18:53:19.855 13285-13632 ble\_R               	com.even.g1                      	E  received R len: 20,--10 06 00 03 02 c9 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-
-Turn the screen on?  
-sent status 39  L 0 , sent size: 5  sent: 39 05 00 87 01  
-received L len: 6,--39 05 00 87 01 00
-
-sent status 39  R 0 , sent size: 5  sent: 39 05 00 87 01  
-received R len: 6,--39 05 00 87 01 00
-
