@@ -72,7 +72,7 @@ Send a notification to the glasses. Send to **left** arm. [Response is generic](
 
 | Command | Pad? | Chunk Count | Chunk | Payload (JSON) (Max size 180 bytes) |
 | :---- | :---- | :---- | :---- | :---- |
-| `4B` | `00` | `01~FF` | `00~FF` | `{"ncs_notification":{"msg_id":16,"action":0,"app_identifier":"nodomain.freeyourgadget.gadgetb","title":"Test notification","subtitle":"","message":"This is a test notification from Gadgetbridge","time_s":1749606217,"date":"2025-06-10 18:43:37","display_name":"Gadgetbridge"}}` |
+| `4B` | `00` | `01~FF` | `00~FF` | ```{"ncs_notification":{"msg_id":16,"action":0,"app_identifier":"nodomain.freeyourgadget.gadgetb","title":"Test notification","subtitle":"","message":"This is a test notification from Gadgetbridge","time_s":1749606217,"date":"2025-06-10 18:43:37","display_name":"Gadgetbridge"}}``` |
 
 ### Clear Notification (0x4C)
 
