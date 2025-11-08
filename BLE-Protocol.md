@@ -416,7 +416,8 @@ Send over the config for notifications. This has JSON with some booleans and an 
 
 | Command | Chunk Count | Chunk | Payload (JSON) (Max size 180 bytes) |
 | :---- | :---- | :---- | :---- |
-| `04` | `01~FF` | `00~FF` | `{"calendar_enable":true, "Call_enable":true, "Msg_enable":true, "Ios_mail_enable":true, "app":{   "List":[     {"id":"com.app",      "name":"App Name"}, ...],   “enable”:true }` |
+| `04` | `01~FF` | `00~FF` | ```
+{"calendar_enable":true, "Call_enable":true, "Msg_enable":true, "Ios_mail_enable":true, "app":{   "List":[     {"id":"com.app",      "name":"App Name"}, ...],   “enable”:true }``` |
 
 sent status 04  L 0 , sent size: 123  sent: 04 01 00 7b 22 63 61 6c 65 6e 64 61 72 5f 65 6e 61 62 6c 65 22 3a 66 61 6c 73 65 2c 
 
