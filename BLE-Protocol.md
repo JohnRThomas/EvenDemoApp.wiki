@@ -480,7 +480,7 @@ The response repeats back the sequence
 
 #### Send Dashboard Data
 
-###### *Send News*
+###### *Send Notes*
 
 TODO
 
@@ -488,11 +488,18 @@ TODO
 
 TODO
 
-###### *Send Map Data*
+###### *Send News*
 
 TODO
 
-####### *Send Map Arrow Data*
+###### *Send Calendar*
+TODO
+
+###### *Send Map*
+
+TODO
+
+*Send Map Arrow Data*
 
 TODO
 
