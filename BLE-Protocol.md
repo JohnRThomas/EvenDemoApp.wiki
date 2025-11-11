@@ -69,18 +69,18 @@ The glasses send debug messages when debugging mode is enabled.The message is a 
 | `F5` | `04` |  | `TouchPad Triple Tap` |
 | `F5` | `05` |  | `TouchPad Triple Tap` |
 | `F5` | `06` |  | `Worn` |
-| `F5` | `07` |  | `Not worn | Not in case` |
-| `F5` | `08` |  | `In Case | Lid open` |
+| `F5` | `07` |  | `Not worn / Not in case` |
+| `F5` | `08` |  | `In Case / Lid open` |
 | `F5` | `09` | `00 / 01` | `Glasses side charging` |
 | `F5` | `0A` | `00 ~ 64` | `Glasses side battery level` |
-| `F5` | `0B` |  | `In case | Lid closed | Case plugged in` |
+| `F5` | `0B` |  | `In case / Lid closed / Case plugged in` |
 | `F5` | `0C` |  |  |
 | `F5` | `0D` |  |  |
 | `F5` | `0E` | `00 / 01` | `Case charging` |
 | `F5` | `0F` | `00 ~ 64` | `Case battery level` |
 | `F5` | `10` |  |  |
 | `F5` | `11` |  | `BLE Paired Success?` |
-| `F5` | `12` |  | `Right TouchPad pressed, held and released` |
+| `F5` | `12` |  | `Right TouchPad pressed / held / released` |
 | `F5` | `17` |  | `Left TouchPad pressed and held` |
 | `F5` | `18` |  | `Left TouchPad pressed Released` |
 | `F5` | `19` |  |  |
