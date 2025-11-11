@@ -1,55 +1,57 @@
 # Even Realities G1 BLE Protocol
-
 This doc aims to outline the BLE protocol for the Even Realities G1. The G1 operates with two BLE radios, one for the left side and one for the right. Some commands need to be sent individually to both sides and some are only sent to one side. Each radio operates as a stream of packets using the Nordic BLE UART.
 
 # Operations
-
 These are some example sequences of Commands that can be used as basic building blocks.
 
 ## Display Image Full Screen
+TODO
 
 ## Display Image On Dashboard
+TODO
 
 ## Display Text Full Screen
+TODO
 
 ## Display Text On Dashboard
+TODO
 
 ## AI Dictation and Response
+TODO
 
 ## Create and Display Quick Note
+TODO
 
 ## Navigation Full Screen
+TODO
 
 ## Notifications
+TODO
 
 ## Record Audio
+TODO
 
 ## User Defined Action on Double Tap
+TODO
 
 ## Scroll Text Full Screen
-
 The official app uses this for the teleprompter feature, but it can scroll any text such as a news feed or an ebook.
 
 ## Display Calendar on Dashboard
-
+TODO
 ## Display Graph on Dashboard
-
 The official app uses this for Stocks, but it can be used for anything, for example heart rate over time or blood glucose levels.
 
 # Messages
-
 These are messages the glasses will send to the app unprompted when an event happens or they want to put the status in.
 
 ## Status Message (0x22)
-
 TODO
 
 ## Head Up Audio Data (0x??)
-
 TODO
 
 ## Debug Message (0xF4)
-
 The glasses send debug messages when debugging mode is enabled.The message is a null terminated ASCII string. See [Enable/Disable Debug Mode (0x23 0x6C)](#enable/disable-debug-mode-\(0x23-0x6c\))
 
 | Header | Message |
@@ -91,11 +93,9 @@ The glasses send debug messages when debugging mode is enabled.The message is a 
 | `F5` | `20` |  | `Double tap either side when set to translate or transcribe` |
 
 # Commands
-
 Commands are messages the App can send to the glasses. The glasses may optionally respond. 
 
 ## Generic Command Response
-
 Many commands will simply respond with a generic success/failure message. The header will repeat the command id back, and one additional byte which will be either success or failure. This is recorded here and referenced by all commands that operate this way to avoid duplicating the same response for all such messages.
 
 | Command | Subcommand | Description |
