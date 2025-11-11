@@ -94,7 +94,7 @@ The glasses send debug messages when debugging mode is enabled.The message is a 
 
 Commands are messages the App can send to the glasses. The glasses may optionally respond. 
 
-## Generic Command Response {#generic-command-response}
+## Generic Command Response
 
 Many commands will simply respond with a generic success/failure message. The header will repeat the command id back, and one additional byte which will be either success or failure. This is recorded here and referenced by all commands that operate this way to avoid duplicating the same response for all such messages.
 
