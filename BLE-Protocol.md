@@ -48,7 +48,7 @@ TODO
 
 TODO
 
-## Debug Message (0xF4) {#debug-message-(0xf4)}
+## Debug Message (0xF4)
 
 The glasses send debug messages when debugging mode is enabled.The message is a null terminated ASCII string. See [Enable/Disable Debug Mode (0x23 0x6C)](#enable/disable-debug-mode-\(0x23-0x6c\))
 
@@ -352,7 +352,7 @@ TODO
 
 ## System Commands (0x23)
 
-### Enable/Disable Debug Mode (0x23 0x6C) {#enable/disable-debug-mode-(0x23-0x6c)}
+### Enable/Disable Debug Mode (0x23 0x6C)
 
 Enables debug logging on the glasses. [Response is generic](#generic-command-response). Oddly enough, `00` is enabled while `C1` is disabled. See [Debug Messages (0xF4)](#debug-message-\(0xf4\)).
 
@@ -726,7 +726,7 @@ See  Button Double Tap Settings (0x06)
 
 TODO
 
-## Send Notification (0x4B) {#send-notification-(0x4b)}
+## Send Notification (0x4B)
 
 Send a notification to the glasses. Divide the JSON payload into 180 byte segments and determine the number of chunks. Send multiple packets one for each chunk. The chunk count should be the same in all packets. The Chunk Index of each packet should increment by 1 as they are sent. Wait for a C9 (success) response before sending the next chunk. The msg\_id in the JSON should be unique for each notification sent.  
 Send to **Left** side. [Response is generic](#generic-command-response).
