@@ -84,7 +84,7 @@ A continuous Audio Stream sent when the user looks up and Head Up Microphone is 
 | :---- | :---- | :---- |
 | `F1` | `00 ~ FF` | `XX XX ...` |
 
-## Debug (0xF4) {#debug-(0xf4)}
+## Debug (0xF4)
 
 The glasses send debug messages when debugging mode is enabled.The message is a null terminated ASCII string. See [Debug Mode Set (0x23 0x6C)](#debug-mode-set-\(0x23-0x6c\))
 
@@ -130,7 +130,7 @@ The glasses send debug messages when debugging mode is enabled.The message is a 
 
 Commands are messages the App can send to the glasses. The glasses may optionally respond.
 
-### Generic Command Response {#generic-command-response}
+### Generic Command Response
 
 Many commands will simply respond with a generic success/failure message. The header will repeat the command id back, and one additional byte which will be either success or failure. This is recorded here and referenced by all commands that operate this way to avoid duplicating the same response for all such messages.
 
@@ -345,7 +345,7 @@ TODO
 
 ---
 
-## File Upload (0x15) {#file-upload-(0x15)}
+## File Upload (0x15)
 
 TODO
 
@@ -415,7 +415,7 @@ Control the display’s height and depth. Must be called twice, first with the p
 | `00` | `Disabled` |
 | `01` | `Enabled` |
 
-#### Activate Microphone on Head Lift Settings (0x08) {#activate-microphone-on-head-lift-settings-(0x08)}
+#### Activate Microphone on Head Lift Settings (0x08)
 
 Enables or Disables streaming audio to the phone when the head is lifted..
 
@@ -674,7 +674,7 @@ These codes are the same sent with the F5 device events.
 
 ---
 
-## Microphone Set (0x0E) {#microphone-set-(0x0e)}
+## Microphone Set (0x0E)
 
 Turn the microphone on or off. Send to **XXX** side. [Response is generic](#generic-command-response)
 
@@ -771,7 +771,7 @@ Fetches the current value, in seconds, for how long a notification will be shown
 | :---- | :---- | :---- | :---- |
 | `3C` | `C9` | `00 / 01` | `00~FF` |
 
-## Notification Send (0x4B) {#notification-send-(0x4b)}
+## Notification Send (0x4B)
 
 Send a notification to the glasses. Divide the JSON payload into 180 byte segments and determine the number of chunks. Send multiple packets one for each chunk. The chunk count should be the same in all packets. The Chunk Index of each packet should increment by 1 as they are sent. Wait for a C9 (success) response before sending the next chunk. The msg\_id in the JSON should be unique for each notification sent.
 Send to **Left** side. [Response is generic](#generic-command-response).
@@ -803,7 +803,7 @@ TODO
 
 ## System Control (0x23)
 
-### Debug Mode Set (0x23 0x6C) {#debug-mode-set-(0x23-0x6c)}
+### Debug Mode Set (0x23 0x6C)
 
 Enables debug logging on the glasses. [Response is generic](#generic-command-response). Oddly enough, `00` is enabled while `C1` is disabled. See: [Debug (0xF4)](#debug-\(0xf4\)).
 
