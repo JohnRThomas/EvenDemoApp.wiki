@@ -241,8 +241,17 @@ TODO: This is just a guess
 
 #### Weather Icon IDs
 
-|  Icon ID Description `00` `None` `01` `Night` `02` `Clouds` `03` `Drizzle` `04` `Heavy Drizzle` `05` `Rain` `06` `Heavy Rain` `07` `Thunder` `08` `Thunder Storm`  |  Icon ID Description `09` `Snow` `0A` `Mist` `0B` `Fog` `0C` `Sand` `0D` `Squalls` `0E` `Tornado` `0F` `Freezing` `10` `Sunny` `11+` `Error`  |
-| :---- | :---- |
+| Icon ID | Description | | Icon ID | Description |
+| :---- | :---- | :---- | :---- | :---- |
+| `00` |`None`| | `09` | `Snow` |
+| `01` |`Night`| | `0A` | `Mist` |
+| `02` |`Clouds`| |  `0B` | `Fog` |
+| `03` |`Drizzle`| |  `0C` | `Sand` |
+| `04` |`Heavy Drizzle`| | `0D` | `Squalls` |
+| `05` |`Rain`| | `0E` | `Tornado` |
+| `06` |`Heavy Rain`| | `0F` | `Freezing` |
+| `07` |`Thunder`| | `10` | `Sunny` |
+| `08` |`Thunder Storm`| |  `11+` | `Error` |
 
 ### Pane Mode Set (0x06)
 
