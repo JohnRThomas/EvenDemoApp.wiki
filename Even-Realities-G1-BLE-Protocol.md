@@ -104,11 +104,11 @@ The glasses send debug messages when debugging mode is enabled.The message is a 
 | `F5` | `04` |  | `TouchPad Triple Tap` |
 | `F5` | `05` |  | `TouchPad Triple Tap` |
 | `F5` | `06` |  | `Worn` |
-| `F5` | `07` |  | `Not worn | Not in case` |
-| `F5` | `08` |  | `In Case | Lid open` |
+| `F5` | `07` |  | `Not worn / Not in case` |
+| `F5` | `08` |  | `In Case / Lid open` |
 | `F5` | `09` | `00 / 01` | `Glasses side charging` |
 | `F5` | `0A` | `00 ~ 64` | `Glasses side battery level` |
-| `F5` | `0B` |  | `In case | Lid closed | Case plugged in` |
+| `F5` | `0B` |  | `In case / Lid closed / Case plugged in` |
 | `F5` | `0C` |  |  |
 | `F5` | `0D` |  |  |
 | `F5` | `0E` | `00 / 01` | `Case charging` |
