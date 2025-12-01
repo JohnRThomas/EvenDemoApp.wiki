@@ -1,3 +1,5 @@
+# Even Realities G1 BLE Protocol
+
 The Even Realities G1 operates with two BLE radios, one for the left side and one for the right. Some commands need to be sent individually to both sides and some are only sent to one side. Each radio operates as a stream of packets using the Nordic BLE UART.
 
 TODO: Describe the NRF UART BLE UUIDs
@@ -63,7 +65,8 @@ These are messages the glasses will send to the app unprompted when an event hap
 
 ## Status (0x22)
 
-These messages come when certain events happen on the glasses.
+These messages come when certain events happen on the glasses. See: [Dashboard Set (0x06)](#dashboard-set-\(0x06\)) for the Dashboard and Pane modes.
+
 Sent when the user looks up.
 
 | Header | Size | ?? | ?? | Event? | Num Unread | Low Power | Dashboard Mode | Pane Mode | Pane Page Number |
@@ -78,7 +81,7 @@ Sent when the user taps the right side while looking up.
 
 ## Audio (0xF1)
 
-A continuous Audio Stream sent when the user looks up and Head Up Microphone is enabled or the Microphone is manually enabled. See: [Activate Microphone on Head Lift Settings (0x08)](#activate-microphone-on-head-lift-settings-\(0x08\)) and [Microphone Set (0x0E)](#microphone-set-\(0x0e\)). The Audio Sequence is different Global Sequence, and will reset each time the microphone is enabled or disabled.
+A continuous Audio Stream sent when the user looks up and Head Up Microphone is enabled or the Microphone is manually enabled. See: [Activate Microphone on Head Lift Settings (0x08)](#activate-microphone-on-head-lift-settings-\(0x08\)) and [Microphone Set (0x0E)](#microphone-set-\(0x0e\)). The Audio Sequence is different from the Global Sequence, and will reset each time the microphone is enabled or disabled.
 
 | Header | Audio Sequence | Audio Data (LC3) |
 | :---- | :---- | :---- |
@@ -86,7 +89,7 @@ A continuous Audio Stream sent when the user looks up and Head Up Microphone is 
 
 ## Debug (0xF4)
 
-The glasses send debug messages when debugging mode is enabled.The message is a null terminated ASCII string. See [Debug Mode Set (0x23 0x6C)](#debug-mode-set-\(0x23-0x6c\))
+The glasses send debug messages when debugging mode is enabled.The message is a null terminated ASCII string. See [Debug Mode Set (0x23 0x6C)](#debug-logging-set-\(0x23-0x6c\))
 
 | Header | Message |
 | :---- | :---- |
@@ -189,16 +192,6 @@ Fetches the current screen brightness. Send to **Right** side.
 
 ---
 
-## Dashboard Next Calendar Event Set (0x58)
-
-Sets the calendar event displayed below the clock then the dashboard is in Full Mode.
-
-TODO
-
-## Dashboard Quick Note Set (0x1E)
-
-TODO
-
 ## Dashboard Set (0x06)
 
 Send settings to control the dashboard. The length includes full packet length, including the command, length, pad, sequence and subcommand payload. Subcommands are listed below with their payloads.
@@ -241,17 +234,17 @@ TODO: This is just a guess
 
 #### Weather Icon IDs
 
-| Icon ID | Description | | Icon ID | Description |
+| Icon ID | Description |  | Icon ID | Description |
 | :---- | :---- | :---- | :---- | :---- |
-| `00` |`None`| | `09` | `Snow` |
-| `01` |`Night`| | `0A` | `Mist` |
-| `02` |`Clouds`| |  `0B` | `Fog` |
-| `03` |`Drizzle`| |  `0C` | `Sand` |
-| `04` |`Heavy Drizzle`| | `0D` | `Squalls` |
-| `05` |`Rain`| | `0E` | `Tornado` |
-| `06` |`Heavy Rain`| | `0F` | `Freezing` |
-| `07` |`Thunder`| | `10` | `Sunny` |
-| `08` |`Thunder Storm`| |  `11+` | `Error` |
+| `00` | `None` |  | `09` | `Snow` |
+| `01` | `Night` |  | `0A` | `Mist` |
+| `02` | `Clouds` |  | `0B` | `Fog` |
+| `03` | `Drizzle` |  | `0C` | `Sand` |
+| `04` | `Heavy Drizzle` |  | `0D` | `Squalls` |
+| `05` | `Rain` |  | `0E` | `Tornado` |
+| `06` | `Heavy Rain` |  | `0F` | `Freezing` |
+| `07` | `Thunder` |  | `10` | `Sunny` |
+| `08` | `Thunder Storm` |  | `11+` | `Error` |
 
 ### Pane Mode Set (0x06)
 
@@ -352,6 +345,15 @@ TODO
 
 TODO
 
+## Dashboard Calendar Next Up Set (0x58)
+
+Sets the calendar event displayed below the clock then the dashboard is in Full Mode.
+
+TODO
+
+## Dashboard Quick Note Set (0x1E)
+
+TODO
 ---
 
 ## File Upload (0x15)
@@ -432,6 +434,17 @@ Enables or Disables streaming audio to the phone when the head is lifted..
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | `26` | `06` | `00` | `00-FF` | `08` | `01 / 00` |
 
+## Hardware Get (0x3F)
+
+TODO
+See: [Button Double Tap Settings (0x06)](#heading=h.esglb14mp7zx%20)
+
+| `05` | `Get Double Tap Action` |
+| :---- | :---- |
+| `06` | `Get ble set lum coeffic` |
+| `07` | `Get Enable/Disable Long Press Action` |
+| `08` | `Get Activate Mic on Head Up` |
+
 ## Hardware Display Get (0x3B)
 
 Fetches the current screen height and depth values. Send to **Right** side.
@@ -445,17 +458,6 @@ Fetches the current screen height and depth values. Send to **Right** side.
 | Header | Success | Height | Depth |
 | :---- | :---- | :---- | :---- |
 | `3B` | `C9` | `00~08` | `01~09` |
-
-## Hardware Get (0x3F)
-
-TODO
-See: [Button Double Tap Settings (0x06)](#heading=h.esglb14mp7zx%20)
-
-| `05` | `Get Double Tap Action` |
-| :---- | :---- |
-| `06` | `Get ble set lum coeffic` |
-| `07` | `Get Enable/Disable Long Press Action` |
-| `08` | `Get Activate Mic on Head Up` |
 
 ---
 
@@ -532,7 +534,7 @@ Get some basic info about the device.
 
 TODO
 
-## Info Lens Serial Number Get (0x33)
+## Info Serial Number Lens Get (0x33)
 
 Fetches the Serial number of the individual lens.
 
@@ -548,7 +550,7 @@ Response is ASCII
 | :---- | :---- | :---- |
 | `33 (“3”)` | `33 (“3”)` | `47 31 52 31 45 4b 54 30 39 39 03` |
 
-## Info Glasses Serial Number Get (0x34)
+## Info Serial NumberGlasses Get (0x34)
 
 Fetched the Serial number of the Glasses.
 
@@ -640,12 +642,28 @@ Fetch buried point data, which is essentially user usage tracking: [https://www.
 
 ## Language Set (0x3D)
 
-Set the language for the glasses
+Set the language for the glasses.
 
 | Command | Size | Pad | Sequence | Magic | Language ID |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| `3D` | `06` | `00` | `XX` | `01` |  |
+| `3D` | `06` | `00` | `XX` | `01` | `XX` |
 
+### Language ID
+
+| ID | Language |
+| :---- | :---- |
+| `01` | `Chinese` |
+| `02` | `English` |
+| `03` | `Japanese` |
+| `04` | `??` |
+| `05` | `French ?` |
+| `06` | `German` |
+| `07` | `Spanish ?` |
+| `0E` | `Italian` |
+
+### Response
+
+TODO
 ---
 
 ## Silent Mode Set (0x03)
@@ -671,6 +689,8 @@ Fetches the current state of the silent mode setting. Additionally contains the 
 | :---- | :---- | :---- | :---- |
 | `2B` | `69` | `0C (true) / 0A (false)` | `XX` |
 
+#### State Code
+
 These codes are the same sent with the F5 device events.
 
 | Code | State |
@@ -685,30 +705,11 @@ These codes are the same sent with the F5 device events.
 
 ## Microphone Set (0x0E)
 
-Turn the microphone on or off. Send to **XXX** side. [Response is generic](#generic-command-response)
+Turn the microphone on or off. Send to **Left** side. [Response is generic](#generic-command-response)
 
 | Header | Enable / Disable |
 | :---- | :---- |
 | `0E` | `00 / 01` |
-
-## Microphone Get (0xF1)
-
-* Command: 0xF1
-* seq (Sequence Number): 0\~255
-* data (Audio Data): Actual MIC audio data being transmitted.
-
-#### **Field Descriptions**
-
-* seq (Sequence Number):
-  * Range: 0\~255
-  * Description: This is the sequence number of the current data packet. It helps to ensure the order of the audio data being received.
-* data (Audio Data):
-  * Description: The actual audio data captured by the MIC, transmitted in chunks according to the sequence.
-
-#### **Example**
-
-* Command: 0xF1, with seq \= 10 and data \= \[Audio Data\]
-* Description: This command transmits a chunk of audio data from the glasses' MIC, with a sequence number of `10` to maintain packet order.
 
 ---
 
@@ -812,7 +813,7 @@ TODO
 
 ## System Control (0x23)
 
-### Debug Mode Set (0x23 0x6C)
+### Debug Logging Set (0x23 0x6C)
 
 Enables debug logging on the glasses. [Response is generic](#generic-command-response). Oddly enough, `00` is enabled while `C1` is disabled. See: [Debug (0xF4)](#debug-\(0xf4\)).
 
@@ -864,7 +865,7 @@ TODO
 
 TODO
 
-## Teleprompter Position Control (0x25)
+## Teleprompter Position Set(0x25)
 
 TODO
 
@@ -904,7 +905,7 @@ The Canvas State is only 4bits, not a full byte.
 
 ---
 
-Timer Control (0x07)
+## Timer Control (0x07)
 
 Is this a stop watch or timer?\!?\!
 TODO
